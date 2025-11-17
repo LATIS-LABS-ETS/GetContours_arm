@@ -1612,7 +1612,7 @@ uicontrol(cfg, ...
 gs = uicontrol(cfg, ...
 	'Style', 'edit', ...
 	'HorizontalAlignment', 'left', ...
-	'String', sprintf('%d %d',par.SIGMA), ...
+	'String', num2str(par.SIGMA), ...
 	'FontSize', 10, ...
 	'Units', 'normalized', ...
 	'Position', [0.5687 0.5036 0.3281 0.0536]);
@@ -1775,9 +1775,9 @@ while 1,
 	origin = str2num(get(ogn,'string'));
 	if ~isempty(origin) && length(origin)~=2, origin = dPar.ORIGIN; end;
 	
-	sigma = str2num(get(gs,'string'));
-	if isempty(sigma),
-		set(ds,'string',num2str(dPar.SIGMA));
+	sigma = str2double(get(gs,'string'));
+	if isnan(sigma) || sigma <= 0,
+		set(gs,'string',num2str(dPar.SIGMA));
 		continue;
 	end;
 
@@ -3083,4 +3083,3 @@ else,
 	p = p * v.MPP;
 end;
 h.Label = sprintf('[%.1f,%.1f] %.1f (%s)', p(1,:), sqrt(sum(diff(p).^2)), ls);
-
